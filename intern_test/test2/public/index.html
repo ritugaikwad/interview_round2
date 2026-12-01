@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Grade Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <span>Grade<span class="brand-light">Track</span></span>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav>
+                <a href="#dashboard" class="nav-item active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#add-student" class="nav-item">
+                    <span>＋</span> Add Student
+                </a>
+
+                <a href="#student-list" class="nav-item">
+                    <span>▤</span> Student Records
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-info">
+                    <div class="info-icon">✧</div>
+                    <strong>GradeTrack</strong>
+                    <p>Track student performance and academic results.</p>
+                </div>
+
+                <div class="sidebar-user">
+                    <div class="avatar">ST</div>
+                    <div>
+                        <strong>Student Manager</strong>
+                        <small>Academic workspace</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">WORKSPACE / DASHBOARD</span>
+                    <h1>Student Performance</h1>
+                    <p class="subtitle">
+                        Manage marks, calculate grades and track results.
+                    </p>
+                </div>
+
+                <a href="#add-student" class="top-button">
+                    + Add student
+                </a>
+            </header>
+
+            <!-- STATS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div class="stat-label">Total Students</div>
+                    <div class="stat-value" id="totalStudents">0</div>
+                    <div class="stat-note">Students registered</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-label">Passed</div>
+                    <div class="stat-value" id="passedStudents">0</div>
+                    <div class="stat-note">40% and above</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <div class="stat-label">Failed</div>
+                    <div class="stat-value" id="failedStudents">0</div>
+                    <div class="stat-note">Below 40%</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">%</div>
+                    <div class="stat-label">Average Percentage</div>
+                    <div class="stat-value" id="averagePercentage">0.00%</div>
+                    <div class="stat-note">Class average</div>
+                </div>
+
+            </section>
+
+            <!-- ADD STUDENT -->
+            <section class="panel form-panel" id="add-student">
+
+                <div class="panel-heading">
+                    <div class="heading-icon">＋</div>
+                    <div>
+                        <h2>Add student marks</h2>
+                        <p>Enter student details and subject marks.</p>
+                    </div>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="form-group">
+                        <label for="name">Student name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter student name"
+                            required
+                        >
+                    </div>
+
+                    <div class="subject-grid">
+
+                        <div class="form-group">
+                            <label for="subject1">Subject 1</label>
+                            <input
+                                type="number"
+                                id="subject1"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject2">Subject 2</label>
+                            <input
+                                type="number"
+                                id="subject2"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject3">Subject 3</label>
+                            <input
+                                type="number"
+                                id="subject3"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-note">
+                        Marks must be whole numbers between 0 and 100.
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Save student <span>→</span>
+                    </button>
+
+                    <p id="message" class="message"></p>
+
+                </form>
+            </section>
+
+            <!-- STUDENT TABLE -->
+            <section class="panel table-panel" id="student-list">
+
+                <div class="panel-heading table-heading">
+                    <div>
+                        <h2>Student records</h2>
+                        <p>All registered students and their grades.</p>
+                    </div>
+
+                    <span class="table-badge" id="recordCount">0 records</span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject 1</th>
+                                <th>Subject 2</th>
+                                <th>Subject 3</th>
+                                <th>Total</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+                    </table>
+
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <h3>No student records yet</h3>
+                    <p>Add your first student to see results here.</p>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                GradeTrack <span>·</span> Student performance management
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

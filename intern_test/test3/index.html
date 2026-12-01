@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuyNest | Shop Smarter</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <div class="brand-icon">B</div>
+            <span>Buy<span class="brand-accent">Nest</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#" id="homeLink">Home</a>
+            <a href="#catalog">Categories ↓</a>
+            <a href="#catalog">Explore</a>
+        </nav>
+
+        <div class="nav-search">
+            <span>⌕</span>
+            <input id="searchInput" placeholder="Search products..." autocomplete="off">
+        </div>
+
+        <button class="cart-button" id="cartButton">
+            ♡
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                Smart Shopping. Better Living.
+            </span>
+
+            <h1>
+                Discover Amazing<br>
+                Products at <span>BuyNest</span>
+            </h1>
+
+            <p>
+                Shop smarter. Live better.
+            </p>
+
+            <button class="hero-button" id="shopNow">
+                Shop Now <span>→</span>
+            </button>
+
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30c?auto=format&fit=crop&w=1000&q=85"
+                alt="Headphones"
+            >
+        </div>
+
+        <div class="hero-decoration decor-one"></div>
+        <div class="hero-decoration decor-two"></div>
+
+    </section>
+
+    <!-- CATALOG -->
+    <main class="catalog-container" id="catalog">
+
+        <div class="catalog-toolbar">
+
+            <div class="category-control">
+                <span>▦</span>
+
+                <select id="categorySelect">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="catalog-search">
+                <span>⌕</span>
+                <input
+                    id="catalogSearch"
+                    placeholder="Search for products..."
+                    autocomplete="off"
+                >
+                <button id="searchButton">Search</button>
+            </div>
+
+        </div>
+
+        <div class="catalog-heading">
+
+            <div>
+                <span class="section-label">OUR COLLECTION</span>
+                <h2>Explore Products</h2>
+                <p id="resultCount">Discover something lovely.</p>
+            </div>
+
+            <div class="page-indicator" id="pageInfo">
+                Page 1
+            </div>
+
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div id="productGrid" class="product-grid"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon">⌕</div>
+            <h3>No products found</h3>
+            <p>Try a different keyword or category.</p>
+        </div>
+
+        <div id="pagination" class="pagination">
+
+            <button id="prevBtn" class="pagination-btn" disabled>
+                ← Previous
+            </button>
+
+            <button id="nextBtn" class="pagination-btn">
+                Next →
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- PRODUCT MODAL -->
+    <div id="modal" class="modal hidden">
+
+        <div class="modal-overlay" id="modalOverlay"></div>
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close-btn">×</button>
+
+            <div id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cartModal" class="modal hidden">
+
+        <div class="modal-overlay" id="cartOverlay"></div>
+
+        <div class="modal-content cart-modal-content">
+
+            <button id="closeCart" class="close-btn">×</button>
+
+            <h2>Your Shopping Bag</h2>
+
+            <div id="cartBody"></div>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="brand footer-brand">
+            <div class="brand-icon">B</div>
+            <span>Buy<span class="brand-accent">Nest</span></span>
+        </div>
+
+        <p>Find your favourites. Shop with joy.</p>
+
+        <span>© 2026 BuyNest</span>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
